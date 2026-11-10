@@ -118,14 +118,14 @@ Extensions:
     Value: MUST contain HTTP URI pointing to CRL location.
 ----
 
-[[claim-signing-issuing-ca]]
-===== Claim signing issuing CA
+[[identity-issuing-ca]]
+===== Identity issuing CA
 
 [source]
 ----
-# Summary of Certificate Profile Constraints for the last intermediate CA which issues CAWG claim signing leaf certificates
+# Summary of Certificate Profile Constraints for the last intermediate CA which issues CAWG identity leaf certificates
 
-Profile: CAWG claim signing issuing CA
+Profile: CAWG identity issuing CA
 
 Core Fields:
   Version: v3
@@ -300,8 +300,8 @@ Extensions:
     Presence: MUST NOT
 ----
 
-[[cawg-claim-signing-leaf-certificates-any-assurance-level]]
-===== CAWG claim signing leaf certificates - any assurance level
+[[cawg-identity-leaf-certificates]]
+===== CAWG identity leaf certificates
 
 [IMPORTANT,role=todo]
 ====
@@ -312,7 +312,7 @@ This section appears to contain a combination of Markdown and YAML. Once we deci
 
 [source]
 ----
-# Summary of CAWG claim signing leaf certificate profile constraints for any assurance level
+# Summary of CAWG identity leaf certificate profile constraints
 
 #### All Certificates
 
