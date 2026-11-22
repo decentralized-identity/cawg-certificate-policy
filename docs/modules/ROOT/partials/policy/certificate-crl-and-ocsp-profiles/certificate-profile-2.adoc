@@ -733,12 +733,13 @@ If a <<country,country>> is not represented by an official ISO 3166-1 country co
 | MAY
 
 | `emailAddress`
-| MAY
+| SHOULD NOT
 
 | Other
 | MUST NOT
 |===
 
+Because the <<mailbox-address,mailbox address>> is already present in the `subjectAltName` extension, the <<certification-authority,CA>> SHOULD NOT repeat it in `subject:emailAddress`.
 If present, `subject:commonName` and `subject:emailAddress` MUST contain a <<mailbox-address,mailbox address>> that is also present in the `subjectAltName` extension.
 
 [[subject-dn-attributes-for-organization-validated-profile]]
@@ -999,6 +1000,8 @@ The following CA/Browser Forum <<certificate-policy,certificate policy>> identif
 [IMPORTANT,role=todo]
 ====
 These OIDs likely need to be replaced with CAWG-specific OIDs.
+They assert compliance with the S/MIME Baseline Requirements, which require a mailbox address in every certificate.
+An LOA2 <<certificate,certificate>> contains a mailbox address only if the <<subscriber,subscriber>> requests one (see <<email-addresses-in-subscriber-certificates>>), so including these OIDs in an LOA2 certificate without one would misstate its compliance.
 ====
 
 [[certificate-policy-object-identifier-root-ca-certificates]]
@@ -1025,6 +1028,6 @@ The <<subordinate-ca,subordinate CA>> and the <<issuing-ca,issuing CA>> MUST rep
 [[certificate-policy-object-identifier-subscriber-certificates]]
 ===== Subscriber certificates
 
-A <<certificate,certificate>> issued to a <<subscriber,subscriber>> MUST contain, within the <<certificate,certificate>>’s `certificatePolicies` extension, a policy identifier that is specified in <<reserved-certificate-policy-identifiers>>.
+A <<certificate,certificate>> issued to a <<subscriber,subscriber>> MUST contain, within the <<certificate,certificate>>’s `certificatePolicies` extension, exactly one CAWG <<level-of-assurance,level of assurance>> policy identifier specified in <<reserved-certificate-policy-identifiers>>, matching its <<certificate-type,certificate type>>.
 
 The <<certificate,certificate>> MAY also contain additional policy identifier(s) documented by the <<issuing-ca,issuing CA>> in its <<certificate-policy,CP>> and/<<certification-practice-statement,or CPS>>.

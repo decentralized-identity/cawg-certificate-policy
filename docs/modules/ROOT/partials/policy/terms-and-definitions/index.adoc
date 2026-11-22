@@ -533,7 +533,7 @@ An email address, as specified in https://datatracker.ietf.org/doc/html/rfc5321#
 [[mailbox-validated]]Mailbox-validated::
 +
 --
-Refers to a <<certificate,certificate>> <<subject,subject>> that is limited to (optional) `subject:emailAddress` and/or `subject:serialNumber` attributes, and a `subject:commonName` that contains only a <<mailbox-address,mailbox address>>.
+Refers to a <<certificate,certificate>> <<subject,subject>> that is limited to (optional) `subject:emailAddress` and/or `subject:serialNumber` attributes, and, if present, a `subject:commonName` that contains only a <<mailbox-address,mailbox address>>.
 The <<certification-authority,CA>> verifies control of the mailbox as described in <<validation-of-mailbox-authorization-or-control>>.
 Mailbox-validated <<certificate,certificates>> are at <<level-of-assurance,LOA1>>.
 --
@@ -690,6 +690,8 @@ Before the <<certification-authority,CA>> authorizes a <<delegated-third-party,d
 The <<certification-authority,CA>> MAY delegate to an enterprise <<registration-authority,registration authority>> (<<registration-authority,RA>>) to verify <<certificate-request,certificate requests>> for <<subject,subjects>> within the <<enterprise-ra,enterprise RA>>’s own organization.
 The <<certification-authority,CA>> MUST NOT accept <<certificate-request,certificate requests>> authorized by an <<enterprise-ra,enterprise RA>> unless the following requirements are satisfied:
 
+. The <<certificate-request,certificate request>> MUST be for an `Organization-validated` or `Sponsor-validated` profile.
+An <<enterprise-ra,enterprise RA>> MUST NOT authorize <<mailbox-validated,mailbox-validated>> (LOA1) or `Individual-validated` <<certificate,certificates>>.
 . If the <<certificate-request,certificate request>> includes a <<mailbox-address,mailbox address>>, the <<certification-authority,CA>> MUST confirm that the <<enterprise-ra,enterprise RA>> has authorization or control of the requested email domain(s) in accordance with <<validating-authority-over-mailbox-via-domain>>.
 . The <<certification-authority,CA>> MUST confirm that the `subject:organizationName` name is either that of the delegated enterprise, or an <<affiliate,affiliate>> of the delegated enterprise, or that the delegated enterprise is an agent of the named <<subject,subject>>.
 For example, the <<certification-authority,CA>> MUST NOT issue a <<certificate,certificate>> containing the <<subject,subject>> name “XYZ Co.” on the authority of <<enterprise-ra,enterprise RA>> “ABC Co.”, unless the two companies are Affiliated as defined in <<initial-identity-validation>> or “ABC Co.” is the agent of “XYZ Co.”
@@ -771,7 +773,7 @@ An <<applicant,applicant>> that has become a customer of one of the <<certificat
 [[subject]]Subject::
 +
 --
-The <<natural-person,natural person>>, device, system, unit, or <<legal-entity,legal entity>> identified in a <<certificate,certificate>> as the <<subject,subject>>.
+The <<natural-person,natural person>>, unit, or <<legal-entity,legal entity>> identified in a <<certificate,certificate>> as the <<subject,subject>>.
 For a <<mailbox-validated,mailbox-validated>> <<certificate,certificate>>, the <<subject,subject>> is a mailbox under the control and operation of the <<subscriber,subscriber>>; otherwise, the <<subject,subject>> is the <<subscriber,subscriber>>.
 --
 

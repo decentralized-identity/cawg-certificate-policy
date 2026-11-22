@@ -58,8 +58,8 @@ The <<certification-authority,CA>> MAY confirm the <<applicant,applicant>>’s c
 The <<random-value,random value>> MUST be unique in each email and MUST remain valid for no more than 24 hours from its creation.
 The <<certification-authority,CA>> MAY resend the email in its entirety, including the same <<random-value,random value>>, within that period.
 
-[[validating-applicant-as-operator-of-associated-mail-servers]]
-===== Validating applicant as operator of associated mail server(s)
+[[validating-control-over-mailbox-via-acme]]
+===== Validating control over mailbox via ACME
 
 The <<certification-authority,CA>> MAY confirm the <<applicant,applicant>>’s control of a <<mailbox-address,mailbox address>> using the email-reply challenge defined in <<rfc-8823,RFC 8823>>.
 
