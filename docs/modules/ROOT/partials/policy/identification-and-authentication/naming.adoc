@@ -1,0 +1,86 @@
+[[naming]]
+=== Naming
+
+No stipulation.
+
+[[types-of-names]]
+==== Types of names
+
+When the `subject:commonName` of a <<certificate,certificate>> issued to an <<individual,individual>> does not contain a mailbox address, it is specified as a <<personal-name,personal name>> or <<pseudonym,pseudonym>> as described in <<subscriber-subject-distinguished-name-fields>>(a).
+
+[IMPORTANT,role=todo]
+====
+Review reference to mailbox address. May not apply to CAWG.
+====
+
+Names consisting of multiple words are permitted.
+Given names joined with a hyphen are considered as one single given name.
+<<subject,Subjects>> with more than one given name MAY choose one or several of their given names in any sequence.
+<<subject,Subjects>> MAY choose the order of their given name(s) and surname in accordance with national preference.
+
+The <<certification-authority,CA>> MAY allow common variations or abbreviations of <<personal-name,personal names>> consistent with local practice.
+
+[[the-use-of-meaningful-names]]
+==== The use of meaningful names
+
+<<personal-name,Personal names>> MUST be a meaningful representation of the <<subject,subject>>’s name as verified in the identifying documentation or <<enterprise-ra,enterprise RA>> records.
+
+[[anonymity-or-pseudonymity-of-subscribers]]
+==== Anonymity or pseudonymity of subscribers
+
+The purpose of a <<pseudonym,pseudonym>> is to provide a unique identifier linked to an <<individual,individual>> in a pseudonymized manner when certain privacy conditions are required.
+For example, a <<pseudonym,pseudonym>> may be used if a government agency requires officials to sign certain decisions via S/MIME so those decisions trace back to individuals, but emphasize the importance of the role over <<individual,individual>> identity in the <<certificate,certificate>>.
+The <<certification-authority,CA>> MUST disclose in its <<certificate-policy,CP>> and/<<certification-practice-statement,or CPS>> if it allows the use of <<pseudonym,pseudonyms>>.
+
+For `Sponsor-validated` certificates, the <<certification-authority,CA>> MAY use a `subject:pseudonym` attribute in the <<certificate,certificate>> if the associated <<subject,subject>> has been verified according to <<authentication-of-individual-identity>>.
+If present, the `subject:pseudonym` attribute MUST be:
+
+. either a unique identifier selected by the <<certification-authority,CA>> for the <<subject,subject>> of the <<certificate,certificate>>; or
+. an identifier selected by the <<enterprise-ra,enterprise RA>> which uniquely identifies the <<subject,subject>> of the <<certificate,certificate>> within the organization included in the `subject:organizationName` attribute.
+
+For `Individual-validated` certificates, the <<certification-authority,CA>> MAY use the `subject:pseudonym` attribute if the associated <<subject,subject>> has been verified according to <<authentication-of-individual-identity>>.
+If present, the `subject:pseudonym` attribute MUST be:
+
+. either a unique identifier selected by the <<certification-authority,CA>> for the <<subject,subject>> of the <<certificate,certificate>>; or
+. an identifier verified based on government-issued identity documents.
+
+<<pseudonym,Pseudonym>> <<certificate,certificates>> are not anonymous.
+<<certification-authority,CAs>> and <<enterprise-ra,enterprise RAs>> MUST treat <<individual,individual>> identity information relating to a <<pseudonym,pseudonym>> as private in accordance with <<information-treated-as-private>>.
+
+[IMPORTANT,role=todo]
+====
+From @mrappard, 22 October 2026:
+
+*Pseudonyms: worth keeping, but they don't yet cover stage names.*
+
+Pseudonyms matter for CAWG. Many creators publish under a stage name or pen name, and a certificate that carries the professional name while the CA holds the verified legal identity is exactly what they need. I'd keep this section and say so explicitly.
+
+As written, though, a self-chosen stage name doesn't qualify:
+
+- For `Sponsor-validated`, the pseudonym must be an identifier selected by the CA, or one selected by the enterprise RA that uniquely identifies the subject within the organization.
+- For `Individual-validated`, it must be an identifier selected by the CA, or "an identifier verified based on government-issued identity documents". Stage names rarely appear on identity documents.
+
+So an unaffiliated artist couldn't get "Jane Doe" replaced with the name they actually perform under. The example in the opening paragraph (government officials signing via S/MIME) is also an S/MIME leftover.
+
+Suggested changes:
+
+. Add a third option for both profiles: "a professional name (such as a stage name or pen name) that the CA or RA has verified the subject is publicly known by, using evidence such as published credits, an ISNI record, or registration with a collective management organization." The CA MUST NOT accept a professional name that is misleading as to the identity of another person or organization.
+. Replace the government example with a creator one: "For example, a pseudonym may be used by a creator who publishes under a stage name or pen name, so that signed works are attributed to the professional name while the CA retains the verified legal identity."
+. Keep "Pseudonym certificates are not anonymous" and the requirement to treat the underlying identity as private. That's what makes this safe for relying parties.
+
+---
+
+Related: What about professional aliases?
+====
+
+[[uniqueness-of-names]]
+==== Uniqueness of names
+
+The <<subject,subjects>> of claim signing <<subscriber,subscribers>> shall be unique.
+Name uniqueness is not violated when multiple certificates are issued to the same entity.
+For example, A <<certification-authority,CA>> MAY issue certificates with the same <<subject,subject>> `DN` under this <<certificate-policy,CP>> to multiple units of the same organization.
+
+[IMPORTANT,role=todo]
+====
+Revisit use of “claim signing subscriber” above. May be hold over from C2PA.
+====
