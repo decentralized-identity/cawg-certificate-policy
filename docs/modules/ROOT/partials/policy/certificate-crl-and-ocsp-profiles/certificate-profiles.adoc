@@ -343,6 +343,8 @@ Core Fields:
     RSA Key Size: 2048 bits or larger
     ECC Curve: P-256, P-384, or P-521
 
+  From @puhley, 26 October 2026: C2PA just added ML-DSA support for post-quantum cryptography. Should we add ML-DSA now so that we don't have to add it later?
+
 Extensions:
   Subject Key Identifier:
     Presence: MUST

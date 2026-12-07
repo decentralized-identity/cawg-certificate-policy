@@ -47,6 +47,32 @@ If present, the `subject:pseudonym` attribute MUST be:
 <<pseudonym,Pseudonym>> <<certificate,certificates>> are not anonymous.
 <<certification-authority,CAs>> and <<enterprise-ra,enterprise RAs>> MUST treat <<individual,individual>> identity information relating to a <<pseudonym,pseudonym>> as private in accordance with <<information-treated-as-private>>.
 
+[IMPORTANT,role=todo]
+====
+From @mrappard, 22 October 2026:
+
+*Pseudonyms: worth keeping, but they don't yet cover stage names.*
+
+Pseudonyms matter for CAWG. Many creators publish under a stage name or pen name, and a certificate that carries the professional name while the CA holds the verified legal identity is exactly what they need. I'd keep this section and say so explicitly.
+
+As written, though, a self-chosen stage name doesn't qualify:
+
+- For `Sponsor-validated`, the pseudonym must be an identifier selected by the CA, or one selected by the enterprise RA that uniquely identifies the subject within the organization.
+- For `Individual-validated`, it must be an identifier selected by the CA, or "an identifier verified based on government-issued identity documents". Stage names rarely appear on identity documents.
+
+So an unaffiliated artist couldn't get "Jane Doe" replaced with the name they actually perform under. The example in the opening paragraph (government officials signing via S/MIME) is also an S/MIME leftover.
+
+Suggested changes:
+
+. Add a third option for both profiles: "a professional name (such as a stage name or pen name) that the CA or RA has verified the subject is publicly known by, using evidence such as published credits, an ISNI record, or registration with a collective management organization." The CA MUST NOT accept a professional name that is misleading as to the identity of another person or organization.
+. Replace the government example with a creator one: "For example, a pseudonym may be used by a creator who publishes under a stage name or pen name, so that signed works are attributed to the professional name while the CA retains the verified legal identity."
+. Keep "Pseudonym certificates are not anonymous" and the requirement to treat the underlying identity as private. That's what makes this safe for relying parties.
+
+---
+
+Related: What about professional aliases?
+====
+
 [[uniqueness-of-names]]
 ==== Uniqueness of names
 

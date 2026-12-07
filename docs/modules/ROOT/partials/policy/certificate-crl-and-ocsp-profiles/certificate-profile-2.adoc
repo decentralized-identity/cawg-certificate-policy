@@ -294,6 +294,18 @@ That makes every CAWG certificate a working S/MIME email certificate, and a Stri
 Suggest requiring a CAWG <<extended-key-usage,EKU>> (for example `cawg-kp-identitySigning` under the CAWG PEN) and/or `id-kp-documentSigning`, and prohibiting `emailProtection`, `serverAuth`, `codeSigning`, `timeStamping`, C2PA claimSigning and `anyExtendedKeyUsage`.
 ====
 +
+[IMPORTANT,role=todo]
+====
+From @chalford, 26 October 2026:
+
+I think we should make a change now and avoid emailProtection. Two options:
+
+. Define our own EKU, like C2PA, maybe `contentIdentityAssertion` or similar, and require it in this CP.
+. Don't require an EKU (but continue to require `digitalSignature`), and if we want tools to filter / validate certificate "type", use the certificate policy OID / URI.
+
+Going further, if we move away from `emailProtection`, we can remove much of the S/MIME BR boilerplate and just re-use the relevant parts or reference them when needed, particularly in identity validation.
+====
++
 The values `id-kp-serverAuth`, `id-kp-codeSigning`, `id-kp-timeStamping`, and `anyExtendedKeyUsage` MUST NOT be present.
 
 . `authorityKeyIdentifier` (MUST be present)
@@ -366,7 +378,7 @@ A <<certificate,certificate>> that includes such an extension MUST conform to th
 ==== Algorithm object identifiers
 
 [[subjectpublickeyinfo]]
-===== Subjectpublickeyinfo
+===== subjectPublicKeyInfo
 
 The following requirements apply to the `subjectPublicKeyInfo` field within a <<certificate,certificate>>.
 No other encodings are permitted.
@@ -646,6 +658,13 @@ Review use of mailbox address.
 If present, the <<personal-name,personal name>> MUST contain a name of the <<subject,subject>>.
 The <<personal-name,personal name>> SHOULD be presented as `subject:givenName` and/or `subject:surname`.
 The <<personal-name,personal name>> MAY be in the <<subject,subject>>’s preferred presentation format or a format preferred by the <<certification-authority,CA>> or <<enterprise-ra,enterprise RA>>, but MUST be a meaningful representation of the <<subject,subject>>’s name as verified under <<authentication-of-individual-identity>>.
++
+[IMPORTANT,role=todo]
+====
+From @chalford, 26 October 2026:
+
+This line ("If present …") is confusing to me. Is it saying, "If a personal name is present in the commonName field, it must be the name of the applicant"?
+====
 +
 If the `subject:commonName` contains a <<pseudonym,pseudonym>>, then the `subject:givenName` and/or `subject:surname` attributes MUST NOT be present.
 If present, the <<pseudonym,pseudonym>> MUST contain the `subject:pseudonym` if that <<subject,subject>> attribute is also present.
@@ -980,6 +999,41 @@ If a <<country,country>> is not represented by an official ISO 3166-1 country co
 | Other
 | MAY
 |===
+
+[IMPORTANT,role=todo]
+====
+From @mrappard, 22 October 2026:
+
+*Privacy: Individual-validated certificates shouldn't carry a home address or national ID.*
+
+This table allows `streetAddress`, `localityName`, `stateOrProvinceName`, `postalCode`, and `serialNumber` in `Individual-validated` certificates. For `serialNumber`, the profile above allows a natural person identifier as described in ETSI EN 319 412-1 §5.1.3, which covers passport and national identity numbers.
+
+That made sense for S/MIME, where a certificate goes to the people you email. A CAWG certificate is embedded in every asset the subject publishes, so these fields would put a creator's home address or ID number into every file they release, permanently and publicly. The existing todo note on certificate application processing flags this for email addresses only.
+
+Suggested change for `Individual-validated`:
+
+[options="header",cols="2,2"]
+|===
+| Attribute
+| Use
+
+| `streetAddress`, `localityName`, `stateOrProvinceName`, `postalCode`
+| MUST NOT
+
+| `serialNumber`
+| MAY only for a CA- or RA-assigned identifier, MUST NOT for a natural person identifier
+
+| `countryName`
+| MAY
+
+| Other
+| MUST NOT, unless this policy defines it
+|===
+
+Sponsor-validated is fine as written, since its address fields are the organization's address as verified under organization identity.
+
+The CA still collects and verifies the address and ID evidence during identity validation. It just shouldn't publish them in the certificate. The `pseudonym` option also helps creators who publish under a stage name.
+====
 
 [[subject-information-root-certificates-and-subordinate-ca-certificates]]
 ===== Subject information: Root certificates and subordinate CA certificates
