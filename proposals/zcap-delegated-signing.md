@@ -318,8 +318,21 @@ That would be untrue for a delegated assertion, so it needs this alternative:
 
 ## 7. Route B: Holder-signed W3C credential
 
-This route adds a new `sig_type`, provisionally `cawg.w3c.holder_presentation`.
-It serves a principal signing directly and an agent signing for them.
+This route serves a principal signing directly and an agent signing for them.
+
+**Overlap with open work.**
+Two open pull requests on the Identity Assertion specification, [#252](https://github.com/decentralized-identity/cawg-identity-assertion/pull/252) and its follow-up [#303](https://github.com/decentralized-identity/cawg-identity-assertion/pull/303), already propose W3C credentials and presentations as a signature type, `cawg.verifiable_credential_binding`.
+As drafted in #303, they cover a principal who signs directly.
+They do not cover an agent: `holder` must match the subject of every enclosed credential, so a presentation signed by an agent fails with `cawg.vcb.holder_subject_mismatch`.
+
+If that work is adopted, Route B SHOULD extend it rather than add another `sig_type`.
+The extension would need to:
+
+- allow `holder` to differ from the credential subject when valid delegation evidence links the two;
+- define where the presentation carries `delegationEvidence` and `statusEvidence`; and
+- require a trusted time stamp for delegated presentations.
+
+The rest of this section describes a standalone version, provisionally `cawg.w3c.holder_presentation`, to show what the route needs.
 
 ### 7.1. Reusable identity credential
 
@@ -439,13 +452,17 @@ The known limitation is that a 1.4 validator should accept the credential but ig
 The evidence stays in the file, so updated validators can show the agent.
 A new `sig_type` would avoid this, but 1.4 validators could not validate the identity at all.
 
-**Route B needs a new `sig_type`** because the signature comes from the principal’s or agent’s own key and contains a W3C presentation, which existing validators have no rules for checking.
+**Route B needs a `sig_type` that 1.4 does not have**, either the one proposed in [#252](https://github.com/decentralized-identity/cawg-identity-assertion/pull/252) or a new one, because the signature comes from the principal’s or agent’s own key and contains a W3C presentation, which existing validators have no rules for checking.
 A 1.4 validator reports `cawg.identity.sig_type.unknown`, so nothing is misattributed.
 
 **File size:** the evidence in this document’s example adds about 2,500 bytes before encoding.
 Generators need to allow for this when sizing placeholder assertions.
 
-**Existing schema problems:** two issues in the [published ICA schema for VC 2.0](https://cawg.io/identity/1.1/ica/schema/vc2.0/) should be fixed first:
+**Possible deprecation of ICA:** #303 lists deprecating ICA as an open question.
+The delegation profile in section 5 does not depend on ICA, so it could be carried by another credential type if that happens.
+
+**Existing schema problems:** two issues in the [published ICA schema for VC 2.0](https://cawg.io/identity/1.1/ica/schema/vc2.0/) should be fixed first.
+[#287](https://github.com/decentralized-identity/cawg-identity-assertion/pull/287) proposes fixes for both, and [#292](https://github.com/decentralized-identity/cawg-identity-assertion/pull/292) for the first only:
 
 - It refers to `#/definitions/…`, but its definitions are under `$defs`, so the references do not resolve.
 - It defines `role` as a single string, while the specification requires an array.
@@ -460,7 +477,7 @@ Generators need to allow for this when sizing placeholder assertions.
 | 8.1.1.3 | Add the wording for delegated assertions |
 | 8.1.2 | Define `CawgDelegationEvidence` and when `credentialSubject.id` is required |
 | 8.1.4 | Require a time stamp for delegated assertions |
-| 8 (new subsection) | Add `cawg.w3c.holder_presentation` |
+| 8 (new subsection) | Add delegation to `cawg.verifiable_credential_binding` if #252 is adopted; otherwise add `cawg.w3c.holder_presentation` |
 | 9.3 | Add a trust scenario for a delegated agent |
 | 9.4 | Add the threats in section 10 |
 | 10 | Add the display rules |
@@ -469,7 +486,7 @@ New JSON-LD context and schema files are also needed.
 The `https://cawg.io/identity/1.5/delegation/context/` URL used in the examples is a placeholder and does not exist yet.
 This proposal requires no change to the CAWG certificate policy.
 
-Suggested order: fix the ICA schema, publish the delegation profile with Route A, then add Route B.
+Suggested order: fix the ICA schema, publish the delegation profile with Route A, then add Route B once the direction of #252 and #303 is settled.
 
 ## 13. Open questions
 
@@ -479,3 +496,4 @@ Suggested order: fix the ICA schema, publish the delegation profile with Route A
 4. **Is 24 hours the right limit for embedded status?**
 5. **Should CAWG depend on a pre-1.0 ZCAP draft?** The alternative is to copy the needed rules into the CAWG specification.
 6. **Is sub-delegation needed,** for example from an agency to its staff?
+7. **Should Route B extend the work in #252 and #303?** This draft recommends that it does.
