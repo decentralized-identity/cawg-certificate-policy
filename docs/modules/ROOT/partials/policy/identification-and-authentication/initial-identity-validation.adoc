@@ -100,7 +100,7 @@ The following requirements MUST be fulfilled to authenticate <<individual,indivi
 The <<certification-authority,CA>>, <<registration-authority,RA>>, or <<enterprise-ra,enterprise RA>> MUST collect and retain evidence supporting the following identity attributes for the <<individual,individual>> <<applicant,applicant>>:
 
 . Given name(s) and surname(s), which MUST be current names;
-. <<pseudonym,Pseudonym>> (if used);
+. <<pseudonym,Pseudonym>> (if used), in accordance with <<anonymity-or-pseudonymity-of-subscribers>>;
 . Title (if used);
 . Address (if displayed in <<subject,subject>>); and
 . Further information as needed to uniquely identify the <<applicant,applicant>>.

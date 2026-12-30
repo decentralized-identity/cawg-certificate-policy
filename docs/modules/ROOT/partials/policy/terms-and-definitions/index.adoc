@@ -664,6 +664,13 @@ A government-issued identity document issued in physical and human-readable form
 The key of a <<key-pair,key pair>> that is kept secret by the holder of the <<key-pair,key pair>>, and that is used to create <<digital-signature,digital signatures>> and/or to decrypt electronic records or files that were encrypted with the corresponding <<public-key,public key>>.
 --
 
+[[professional-name]]Professional name::
++
+--
+A name other than their legal name by which an <<individual,individual>> is publicly known for their work, such as a stage name or pen name.
+In a <<certificate,certificate>>, a professional name is a <<pseudonym,pseudonym>>.
+--
+
 [[pseudonym]]Pseudonym::
 +
 --
