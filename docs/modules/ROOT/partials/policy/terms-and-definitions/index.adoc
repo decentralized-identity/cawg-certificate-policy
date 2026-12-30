@@ -1004,3 +1004,10 @@ Definition pending.
 Definition pending.
 ====
 --
+
+[[verifiable-credential]]Verifiable credential::
++
+--
+A tamper-evident set of claims about a person or organization, digitally signed by the entity that issued it, whose authorship can be cryptographically verified.
+Refer to the W3C https://www.w3.org/TR/vc-data-model-2.0/#dfn-verifiable-credential[definition of “verifiable credential.”]
+--
