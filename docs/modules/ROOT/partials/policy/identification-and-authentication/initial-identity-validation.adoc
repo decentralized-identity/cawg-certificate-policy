@@ -135,6 +135,33 @@ If an <<electronic-identification,eID>> is used to provide evidence, the <<certi
 
 The <<certification-authority,CA>> MUST document and publish information describing the <<electronic-identification,eID>> and associated <<electronic-identification,eID>> attributes it accepts.
 
+[[from-a-verifiable-credential]]
+====== From a verifiable credential
+
+If a <<verifiable-credential,verifiable credential>> is used as authoritative evidence of <<individual,individual>> identity, the <<certification-authority,CA>> or <<registration-authority,RA>> MUST only accept a <<verifiable-credential,verifiable credential>> that:
+
+* conforms to the https://www.w3.org/TR/vc-data-model-2.0/[W3C Verifiable Credentials Data Model v2.0], or to another published credential format that allows the <<certification-authority,CA>> to perform every check in <<validation-of-a-verifiable-credential>>;
+* was issued by an accepted issuer, as described below;
+* contains the identity attributes for which it is used as evidence;
+* states, or allows the <<certification-authority,CA>> to determine from the issuer’s published practices, how and when the issuer verified those attributes; and
+* is bound by the issuer to a key controlled by the <<individual,individual>> it describes.
+
+The <<certification-authority,CA>> MUST only accept an issuer that is either:
+
+. a government agency, or an entity authorized by one, that issues official identity credentials to <<individual,individuals>> in its jurisdiction; or
+. an entity that verified the <<individual,individual>>’s identity using a physical or digital identity document, an <<electronic-identification,eID>>, or an <<mobile-driver-license,mDL>> that meets the requirements of this section, under published practices that are independently audited.
+
+For an issuer of the second kind, the <<certification-authority,CA>> MUST determine the date on which the issuer verified the identity.
+The age limits in <<performing-identification-and-authentication-functions>> apply from that date, not from the date on which the <<verifiable-credential,verifiable credential>> was issued or presented.
+A <<verifiable-credential,verifiable credential>> MUST NOT be accepted if the issuer verified the identity only by relying on another <<verifiable-credential,verifiable credential>>.
+
+A <<verifiable-credential,verifiable credential>> that shows only employment, membership, a qualification, or control of an account or mailbox MUST NOT be used as authoritative evidence of <<individual,individual>> identity.
+It MAY be used as supplementary evidence.
+
+An <<mobile-driver-license,mDL>> is governed by <<from-a-mobile-driver-license-mdl>>, and an <<electronic-identification,eID>> by <<using-electronic-identification-schemes-eid>>, instead of this section.
+
+The <<certification-authority,CA>> MUST document and publish the issuers, credential types, and credential formats it accepts, the attributes for which it accepts each, and the basis on which it accepted each issuer.
+
 [[from-a-certificate-supporting-a-digital-signature-applied-by-the-applicant]]
 ====== From a certificate supporting a digital signature applied by the applicant
 
@@ -197,7 +224,7 @@ Evidence for <<individual,individual>> identity attributes MAY be gathered using
 [[from-authorized-reference-sources-as-supplementary-evidence]]
 ====== From authorized reference sources as supplementary evidence
 
-Evidence for <<individual,individual>> identity attributes MUST use at least one of the following sources for authoritative evidence:  a physical or digital identity document, an eligible <<electronic-identification,eID>>, an eligible <<mobile-driver-license,mDL>>, digital signature supported by certificate, <<enterprise-ra,enterprise RA>> records, or suitable <<attestation,attestation>>.
+Evidence for <<individual,individual>> identity attributes MUST use at least one of the following sources for authoritative evidence:  a physical or digital identity document, an eligible <<electronic-identification,eID>>, an eligible <<mobile-driver-license,mDL>>, an eligible <<verifiable-credential,verifiable credential>>, digital signature supported by certificate, <<enterprise-ra,enterprise RA>> records, or suitable <<attestation,attestation>>.
 
 The <<certification-authority,CA>> or <<registration-authority,RA>> MAY additionally gather and verify supplementary evidence using authorized sources such as additional official documents, government or regulatory registers, or national population registers.
 
@@ -310,6 +337,42 @@ If an <<mobile-driver-license,mDL>> is used to provide evidence, the <<certifica
 * Verify that the <<mobile-driver-license,mDL>> is current and has not been revoked or expired.
 
 The <<mobile-driver-license,mDL>> authentication MUST be performed in real-time as part of the identity validation process, and MUST NOT rely on previously captured <<mobile-driver-license,mDL>> data.
+
+[[validation-of-a-verifiable-credential]]
+====== Validation of a verifiable credential
+
+If a <<verifiable-credential,verifiable credential>> is used as authoritative evidence of <<individual,individual>> identity, the <<certification-authority,CA>> or <<registration-authority,RA>> MUST:
+
+* Verify the issuer’s digital signature or proof, and verify that the key that created it was authorized by the issuer;
+* Verify that the issuer and credential type are among those the <<certification-authority,CA>> has published as accepted, and that the issuer is accepted for each attribute relied upon;
+* Verify that the <<verifiable-credential,verifiable credential>> is within its validity period;
+* Verify that the <<verifiable-credential,verifiable credential>> has not been revoked or suspended, using current status information authorized by the issuer; and
+* Verify that the <<applicant,applicant>> controls the key to which the issuer bound the <<verifiable-credential,verifiable credential>>, by means of a proof over a fresh, unpredictable value supplied by the <<certification-authority,CA>> or <<registration-authority,RA>> that also identifies the <<certification-authority,CA>> or <<registration-authority,RA>> as the intended recipient.
+
+The <<certification-authority,CA>> or <<registration-authority,RA>> MUST NOT rely on the <<verifiable-credential,verifiable credential>> if any of these checks fails or can’t be completed.
+This includes a <<verifiable-credential,verifiable credential>> whose status is unavailable, that provides no means to check its status, or that isn’t bound to a key.
+
+The <<certification-authority,CA>> or <<registration-authority,RA>> MUST also verify that the <<applicant,applicant>> is the person described by the <<verifiable-credential,verifiable credential>>.
+Control of the key to which it is bound MUST NOT be sufficient by itself.
+
+To do so, the <<certification-authority,CA>> or <<registration-authority,RA>> MUST compare the <<applicant,applicant>>’s physical appearance with a portrait contained in the <<verifiable-credential,verifiable credential>>, or in other authoritative evidence that has been shown to describe the same person, as part of the same identity validation process.
+The <<certification-authority,CA>> or <<registration-authority,RA>> MAY do this in person or remotely.
+A remote process MUST capture the <<applicant,applicant>>’s appearance in real time in front of a camera, and MUST include measures to detect photographs, recordings, masks, and synthetic or injected images.
+
+The comparison MAY be automated.
+If an automated comparison yields an uncertain result, a <<certification-authority,CA>> or <<registration-authority,RA>> registration agent MUST make a visual comparison.
+The <<certification-authority,CA>> or <<registration-authority,RA>> MUST offer the <<applicant,applicant>> a comparison by a registration agent as an alternative to automated facial comparison.
+
+The <<certification-authority,CA>> or <<registration-authority,RA>> MUST record the method, time, and outcome of the comparison.
+It need not retain the portrait or the captured images for this purpose.
+
+The presentation MUST be made in real time as part of the identity validation process.
+The <<certification-authority,CA>> or <<registration-authority,RA>> MUST NOT rely on a previously captured presentation.
+
+The <<certification-authority,CA>> or <<registration-authority,RA>> MUST request only the attributes needed to validate the <<applicant,applicant>>’s identity and to complete the <<certificate,certificate>>.
+If the format supports selective disclosure, the <<certification-authority,CA>> or <<registration-authority,RA>> MUST NOT require the <<applicant,applicant>> to disclose other attributes.
+
+The <<certification-authority,CA>> or <<registration-authority,RA>> MUST record the verified attributes, the issuer, the credential type, the validity period, the date on which the issuer verified the identity (where required), and the time and result of each check.
 
 [[non-verified-subscriber-information]]
 ==== Non-verified subscriber information

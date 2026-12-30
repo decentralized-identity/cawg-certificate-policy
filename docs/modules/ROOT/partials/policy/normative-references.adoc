@@ -73,5 +73,6 @@ October 2023.
 * RFC 9598, Request for Comments: 9598, Internationalized Email Addresses in X.509 <<certificate,certificates>>, A. Melnikov, et al. May 2024.
 * “TLS Baseline Requirements” means the current version of the CA/Browser Forum’s “Baseline Requirements for the Issuance and Management of Publicly‐Trusted TLS Server <<certificate,certificates>>.”
 See https://cabforum.org/baseline-requirements-documents/[https://cabforum.org/baseline-requirements-documents/]
+* https://www.w3.org/TR/vc-data-model-2.0/[Verifiable Credentials Data Model v2.0], W3C Recommendation, May 2025.
 * WebTrust for <<certification-authority,certification authorities>>, CPA Canada.
 * X.509, Recommendation ITU-T X.509 (10/2012) | ISO/IEC 9594-8:2014 (E), Information technology – Open Systems Interconnection – The Directory: Public-key and attribute certificate frameworks.
