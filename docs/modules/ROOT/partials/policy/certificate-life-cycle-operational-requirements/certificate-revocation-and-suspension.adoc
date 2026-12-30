@@ -34,6 +34,7 @@ Revisit reference to mailboxes. Probably not relevant for CAWG.
 ====
 --
 . the <<certification-authority,CA>> is made aware of a material change in the information contained in the <<certificate,certificate>>,
+. the <<certification-authority,CA>> is made aware that the affiliation between the <<subject,subject>> of a `Sponsor-validated` <<certificate,certificate>> and the organization named in `subject:organizationName` has ended,
 . the <<certification-authority,CA>> is made aware that the <<certificate,certificate>> was not issued in accordance with these requirements or the <<certification-authority,CA>>’s <<certificate-policy,CP>> and/<<certification-practice-statement,or CPS>>,
 . the <<certification-authority,CA>> determines or is made aware that any of the information appearing in the <<certificate,certificate>> is inaccurate,
 . the <<certification-authority,CA>>’s right to issue <<certificate,certificates>> under these requirements expires or is revoked or terminated, unless the <<certification-authority,CA>> has made arrangements to continue maintaining the CRL/OCSP <<repository,repository>>,

@@ -743,7 +743,9 @@ This requirement applies regardless of whether the accompanying requested email 
 Review applicability of e-mail controls for CAWG.
 ====
 
-The <<certification-authority,CA>> MUST impose these limitations as a contractual requirement on the <<enterprise-ra,enterprise RA>> and monitor compliance by the <<enterprise-ra,enterprise RA>> in accordance with <<review-of-delegated-parties>>.
+The <<enterprise-ra,enterprise RA>> MUST request revocation of a `Sponsor-validated` <<certificate,certificate>> it approved within 5 days of the end of the affiliation between the <<subject,subject>> and the organization named in `subject:organizationName`.
+
+The <<certification-authority,CA>> MUST impose these requirements as a contractual requirement on the <<enterprise-ra,enterprise RA>> and monitor compliance by the <<enterprise-ra,enterprise RA>> in accordance with <<review-of-delegated-parties>>.
 --
 
 [[registration-reference]]Registration reference::
@@ -841,24 +843,10 @@ In the context of the <<cawg-conformance-program,CAWG conformance program>>, an 
 --
 Refers to a <<certificate,certificate>> <<subject,subject>> which combines <<individual,individual>> (<<natural-person,natural person>>) attributes in conjunction with an `subject:organizationName` (an associated <<legal-entity,legal entity>>) attribute.
 Registration for <<sponsor-validated,sponsor-validated>> <<certificate,certificates>> MAY be performed by an <<enterprise-ra,enterprise RA>> where the `subject:organizationName` is either that of the delegated enterprise, or an <<affiliate,affiliate>> of the delegated enterprise, or that the delegated enterprise is an agent of the named <<subject,subject>> organization.
+
+A <<sponsor-validated,sponsor-validated>> <<certificate,certificate>> asserts an affiliation between the <<subject,subject>> and the organization named in `subject:organizationName` that is expected to continue for the <<certificate,certificate>>’s validity period.
+Where the affiliation is limited to a single project or session, an <<individual-validated,individual-validated>> <<certificate,certificate>> SHOULD be used instead, with the affiliation expressed in the C2PA <<asset,asset>> through the CAWG identity <<assertion,assertion>>.
 --
-
-[IMPORTANT,role=todo]
-====
-From @mrappard, 22 October 2026:
-
-*Sponsor-validated should require an ongoing affiliation, and revocation when it ends.* (Raised in https://github.com/decentralized-identity/cawg-certificate-policy/issues/3[#3].)
-
-This definition says what the subject contains, a natural person plus an associated `subject:organizationName`, but not how long the association has to hold. Today that's left to the general revocation reasons: a "material change in the information contained in the certificate", or information that "is inaccurate". In S/MIME practice an employee leaving counts, but a reader in CAWG's sectors can't tell that from this text. https://github.com/decentralized-identity/cawg-certificate-policy/issues/3[#3] shows why that matters: a session musician may be employed by three labels in a week, and a certificate naming one of them would still be valid after the session ends.
-
-Suggested changes:
-
-. *Definition.* Add: "A `Sponsor-validated` certificate asserts an affiliation between the subject and the organization named in `subject:organizationName` that is expected to continue for the certificate's validity period. Where the affiliation is limited to a single project or session, an `Individual-validated` certificate SHOULD be used instead, with the affiliation expressed in the C2PA asset through the CAWG identity assertion."
-. *Revocation.* Add to the 5-day list in reasons for revoking a subscriber certificate: "the CA is made aware that the affiliation between the subject of a `Sponsor-validated` certificate and the organization named in `subject:organizationName` has ended."
-. *Enterprise RA.* Add to the enterprise RA obligations: the enterprise RA MUST request revocation of a `Sponsor-validated` certificate it approved within 5 days of the affiliation ending.
-
-Signatures made while the affiliation held stay valid, since validators check the certificate's status at the identity assertion's time stamp. Revocation only stops it being used afterwards.
-====
 
 [[subscriber]]Subscriber::
 +
