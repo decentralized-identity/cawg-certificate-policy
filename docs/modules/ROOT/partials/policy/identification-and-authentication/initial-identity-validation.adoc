@@ -182,6 +182,34 @@ In the case of `Sponsor-validated` <<certificate,certificates>> approved by an <
 
 The <<enterprise-ra,enterprise RA>> MUST maintain records to satisfy the requirements of <<registration-authority>> and <<review-of-delegated-parties>>.
 
+[[signed-authorization-from-an-enterprise-ra]]
+====== Signed authorization from an enterprise RA
+
+An <<enterprise-ra,enterprise RA>> MAY authorize the issuance of a `Sponsor-validated` <<certificate,certificate>> by means of a digitally signed statement, including one in the form of a verifiable credential held by the <<individual,individual>>.
+
+The statement MUST:
+
+* identify the <<enterprise-ra,enterprise RA>> and the organization to be named in `subject:organizationName`;
+* identify the <<individual,individual>>, and contain each <<individual,individual>> identity attribute that the <<enterprise-ra,enterprise RA>> has validated for inclusion in the <<certificate,certificate>>;
+* state expressly that the <<enterprise-ra,enterprise RA>> authorizes the issuance of a `Sponsor-validated` <<certificate,certificate>> to that <<individual,individual>>;
+* be bound to a key controlled by the <<individual,individual>>, or to the <<public-key,public key>> to be certified; and
+* state when it was signed and when it expires.
+
+A statement that shows only that the <<individual,individual>> is employed by or affiliated with the organization is not an authorization.
+
+Before relying on statements from an <<enterprise-ra,enterprise RA>>, the <<certification-authority,CA>> MUST confirm the <<enterprise-ra,enterprise RA>>’s signing key, and its authority to use that key for this purpose, using a <<reliable-method-of-communication,reliable method of communication>>.
+
+Before issuing a <<certificate,certificate>> on the basis of a statement, the <<certification-authority,CA>> MUST verify:
+
+* the signature, and that the key was authorized by the <<enterprise-ra,enterprise RA>> when the <<certification-authority,CA>> relied on it;
+* that the statement has not expired or been withdrawn, using current information from the <<enterprise-ra,enterprise RA>>; and
+* that the <<applicant,applicant>> controls the key to which the statement is bound.
+
+The <<certification-authority,CA>> MUST NOT issue the <<certificate,certificate>> if any of these checks fails or can’t be completed.
+
+A signed statement is a means of communicating the <<enterprise-ra,enterprise RA>>’s approval.
+It does not replace the authentication of the organization in <<authentication-of-organization-identity>>, the validation of authority in <<validation-of-authority>>, or the requirements for <<enterprise-registration-authorities,enterprise registration authorities>>.
+
 [[affiliation-from-company-attestation]]
 ====== Affiliation from company attestation
 
