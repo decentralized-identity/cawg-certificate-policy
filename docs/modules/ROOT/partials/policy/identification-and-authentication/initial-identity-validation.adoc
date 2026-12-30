@@ -232,6 +232,26 @@ In context this can include the `notBefore` and `notAfter` fields of a digital s
 
 The <<certification-authority,CA>> or <<registration-authority,RA>> MAY reuse existing evidence to validate <<individual,individual>> identity subject to the age restrictions in <<performing-identification-and-authentication-functions>>.
 
+[[combining-evidence-from-more-than-one-source]]
+====== Combining evidence from more than one source
+
+If the <<certification-authority,CA>> or <<registration-authority,RA>> relies on evidence from more than one source for a single <<applicant,applicant>> (for example, an identity document for the name and a separate record for an affiliation or title), it MUST establish that all of the evidence describes the same <<individual,individual>>.
+
+The <<certification-authority,CA>> or <<registration-authority,RA>> MUST do so using at least one of the following methods:
+
+. Verify that the issuer of each item of evidence bound it to the same cryptographic key, and that the <<applicant,applicant>> controls that key.
+. Verify that each item of evidence contains the same identifier, where that identifier is unique to one <<individual,individual>> and was assigned or verified by the source of each item.
+. Verify that the name and at least one other identity attribute, such as date of birth, match across the items of evidence, and that together they are sufficient to distinguish the <<individual,individual>> from others whom the evidence could describe.
+. Confirm with the source of one item of evidence, using a <<reliable-method-of-communication,reliable method of communication>>, that it describes the <<individual,individual>> identified by the other.
+
+A matching name MUST NOT be sufficient by itself.
+Presentation of several items of evidence in the same session, or by the same software or device, MUST NOT be sufficient by itself.
+
+If items of evidence contradict each other, the <<certification-authority,CA>> or <<registration-authority,RA>> MUST NOT issue the <<certificate,certificate>> until the contradiction is resolved, for example by evidence of a change of name as described in <<from-authorized-reference-sources-as-supplementary-evidence>>.
+
+The <<certification-authority,CA>> or <<registration-authority,RA>> MUST record the method it used.
+The <<certification-authority,CA>> MUST describe the methods it accepts in its <<certification-practice-statement,CPS>>.
+
 [[validation-of-a-physical-identity-document]]
 ====== Validation of a physical identity document
 
