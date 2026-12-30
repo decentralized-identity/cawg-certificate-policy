@@ -352,6 +352,20 @@ If a <<verifiable-credential,verifiable credential>> is used as authoritative ev
 The <<certification-authority,CA>> or <<registration-authority,RA>> MUST NOT rely on the <<verifiable-credential,verifiable credential>> if any of these checks fails or can’t be completed.
 This includes a <<verifiable-credential,verifiable credential>> whose status is unavailable, that provides no means to check its status, or that isn’t bound to a key.
 
+The <<certification-authority,CA>> or <<registration-authority,RA>> MUST also verify that the <<applicant,applicant>> is the person described by the <<verifiable-credential,verifiable credential>>.
+Control of the key to which it is bound MUST NOT be sufficient by itself.
+
+To do so, the <<certification-authority,CA>> or <<registration-authority,RA>> MUST compare the <<applicant,applicant>>’s physical appearance with a portrait contained in the <<verifiable-credential,verifiable credential>>, or in other authoritative evidence that has been shown to describe the same person, as part of the same identity validation process.
+The <<certification-authority,CA>> or <<registration-authority,RA>> MAY do this in person or remotely.
+A remote process MUST capture the <<applicant,applicant>>’s appearance in real time in front of a camera, and MUST include measures to detect photographs, recordings, masks, and synthetic or injected images.
+
+The comparison MAY be automated.
+If an automated comparison yields an uncertain result, a <<certification-authority,CA>> or <<registration-authority,RA>> registration agent MUST make a visual comparison.
+The <<certification-authority,CA>> or <<registration-authority,RA>> MUST offer the <<applicant,applicant>> a comparison by a registration agent as an alternative to automated facial comparison.
+
+The <<certification-authority,CA>> or <<registration-authority,RA>> MUST record the method, time, and outcome of the comparison.
+It need not retain the portrait or the captured images for this purpose.
+
 The presentation MUST be made in real time as part of the identity validation process.
 The <<certification-authority,CA>> or <<registration-authority,RA>> MUST NOT rely on a previously captured presentation.
 
