@@ -627,14 +627,15 @@ For Legacy and Multipurpose Generation profiles, then the <<certification-author
 We likely don't need to carry forward the legacy generation from S/MIME.
 ====
 +
-The <<certification-authority,CA>> MAY include `GeneralName` entries of type `uniformResourceIdentifier` that contain a <<decentralized-identifier,DID>>, as specified in <<decentralized-identifiers-in-subscriber-certificates>>.
+In an `Organization-validated`, `Sponsor-validated`, or `Individual-validated` <<certificate,certificate>>, the <<certification-authority,CA>> MAY include `GeneralName` entries of type `uniformResourceIdentifier` that contain a <<decentralized-identifier,DID>>, as specified in <<decentralized-identifiers-in-subscriber-certificates>>.
 +
 The <<certification-authority,CA>> MUST NOT include `GeneralName` entries that do not conform to the requirements of this section.
 
 [[decentralized-identifiers-in-subscriber-certificates]]
 ====== Decentralized identifiers in subscriber certificates
 
-A <<subscriber,subscriber>> <<certificate,certificate>> MAY contain one or more <<decentralized-identifier,DIDs>> in the `subjectAltName` extension, so that a <<relying-party,relying party>> can connect the <<certificate,certificate>> to a <<decentralized-identifier,DID>> without having to resolve it.
+An `Organization-validated`, `Sponsor-validated`, or `Individual-validated` <<certificate,certificate>> MAY contain one or more <<decentralized-identifier,DIDs>> in the `subjectAltName` extension, in addition to the verified identity of the <<subject,subject>>, so that a <<relying-party,relying party>> can connect the <<certificate,certificate>> to a <<decentralized-identifier,DID>> without having to resolve it.
+This section does not permit a <<decentralized-identifier,DID>> in any other type of <<certificate,certificate>>.
 
 The <<certification-authority,CA>> MUST NOT include a <<decentralized-identifier,DID>> unless the <<subscriber,subscriber>> has explicitly requested it.
 Before including it, the <<certification-authority,CA>> MUST inform the <<subscriber,subscriber>> that the <<decentralized-identifier,DID>> will be published in every <<asset,asset>> signed with the <<certificate,certificate>>, and can link those <<asset,assets>> to other uses of the same <<decentralized-identifier,DID>>.
