@@ -3,11 +3,12 @@
 
 The <<certification-authority,CA>> MUST authenticate the identity attributes of the <<subject,subject>> to be included in the <<certificate,certificate>> according to the requirements of the following sections:
 
-[options="header",cols="3,1,3,3,3"]
+[options="header",cols="3,1,3,3,3,3"]
 |===
 | <<certificate-type,Certificate type>>
 | <<level-of-assurance,LOA>>
 | Mailbox control
+| DID control
 | Organization identity
 | <<individual,Individual>> identity
 
@@ -16,22 +17,33 @@ The <<certification-authority,CA>> MUST authenticate the identity attributes of 
 | xref:validation-of-mailbox-authorization-or-control[xrefstyle=short]
 | N/A
 | N/A
+| N/A
+
+| `DID-validated`
+| LOA1
+| N/A
+| xref:validation-of-control-of-a-decentralized-identifier[xrefstyle=short]
+| N/A
+| N/A
 
 | `Organization-validated`
 | LOA2
 | If a <<mailbox-address,mailbox address>> is included
+| N/A
 | xref:authentication-of-organization-identity[xrefstyle=short]
 | N/A
 
 | `Sponsor-validated`
 | LOA2
 | If a <<mailbox-address,mailbox address>> is included
+| N/A
 | xref:authentication-of-organization-identity[xrefstyle=short]
 | xref:authentication-of-individual-identity[xrefstyle=short]
 
 | `Individual-validated`
 | LOA2
 | If a <<mailbox-address,mailbox address>> is included
+| N/A
 | N/A
 | xref:authentication-of-individual-identity[xrefstyle=short]
 |===
@@ -62,6 +74,28 @@ The <<certification-authority,CA>> MAY resend the email in its entirety, includi
 ===== Validating control over mailbox via ACME
 
 The <<certification-authority,CA>> MAY confirm the <<applicant,applicant>>’s control of a <<mailbox-address,mailbox address>> using the email-reply challenge defined in https://www.rfc-editor.org/info/rfc8823[RFC 8823].
+
+[[validation-of-control-of-a-decentralized-identifier]]
+==== Validation of control of a decentralized identifier
+
+This section applies to the <<decentralized-identifier,DID>> in a <<did-validated,DID-validated>> (LOA1) <<certificate,certificate>>.
+
+Before issuing the <<certificate,certificate>>, the <<certification-authority,CA>> MUST:
+
+. inform the <<applicant,applicant>> that the <<decentralized-identifier,DID>> will be published in every <<asset,asset>> signed with the <<certificate,certificate>>, and can link those <<asset,assets>> to other uses of the same <<decentralized-identifier,DID>>;
+. resolve the <<decentralized-identifier,DID>> in accordance with the specification of its DID method;
+. verify that the resulting DID document lists the <<public-key,public key>> to be certified as a verification method for the `assertionMethod` verification relationship; and
+. verify that the <<applicant,applicant>> controls the corresponding <<private-key,private key>>.
+
+The <<certification-authority,CA>> MUST resolve the <<decentralized-identifier,DID>> and perform both verifications for each <<certificate-request,certificate request>>, including a request to renew a <<certificate,certificate>>, and MUST NOT reuse the result of an earlier check.
+The <<certification-authority,CA>> MUST NOT issue the <<certificate,certificate>> if any of these steps fails or can’t be completed.
+
+The <<certification-authority,CA>> MUST list the DID methods it accepts in its <<certification-practice-statement,CPS>>.
+
+This validation shows only that the <<decentralized-identifier,DID>> listed the certified key when the <<certificate,certificate>> was issued.
+It is not evidence of the identity of the <<subject,subject>>, or of the subject’s right to use any <<domain-name,domain name>> or other name that appears in the <<decentralized-identifier,DID>>.
+
+If the <<certification-authority,CA>> is made aware that the DID document no longer lists the certified key, or that the <<decentralized-identifier,DID>> has been deactivated, the <<certification-authority,CA>> MUST treat the information in the <<certificate,certificate>> as inaccurate for the purposes of <<reasons-for-revoking-a-subscriber-certificate>>.
 
 [[authentication-of-organization-identity]]
 ==== Authentication of organization identity

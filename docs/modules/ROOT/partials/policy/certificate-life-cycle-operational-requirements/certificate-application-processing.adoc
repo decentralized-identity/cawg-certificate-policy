@@ -4,7 +4,9 @@
 [[performing-identification-and-authentication-functions]]
 ==== Performing identification and authentication functions
 
-For a <<mailbox-validated,mailbox-validated>> (LOA1) <<certificate,certificate>>, <<applicant,applicant>> information MUST include at least one <<mailbox-address,mailbox address>> to be included in the <<certificate,certificate>>’s `subjectAltName` extension.
+For a <<mailbox-validated,mailbox-validated>> (LOA1) <<certificate,certificate>>, <<applicant,applicant>> information MUST include the one <<mailbox-address,mailbox address>> to be included in the <<certificate,certificate>>’s `subjectAltName` extension.
+
+For a <<did-validated,DID-validated>> (LOA1) <<certificate,certificate>>, <<applicant,applicant>> information MUST include the one <<decentralized-identifier,DID>> to be included in the <<certificate,certificate>>’s `subjectAltName` extension.
 
 For LOA2 <<certificate,certificates>>, <<applicant,applicant>> information MAY include a <<mailbox-address,mailbox address>>, which the <<certification-authority,CA>> includes only if the <<applicant,applicant>> explicitly requests it (see <<email-addresses-in-subscriber-certificates>>).
 
@@ -13,6 +15,8 @@ For LOA2 <<certificate,certificates>>, <<applicant,applicant>> information MAY i
 The <<certification-authority,CA>> MAY reuse completed validations and/or supporting evidence performed in accordance with <<initial-identity-validation>>, within the following limits:
 
 . *Validation of mailbox authorization or control*: Completed validation of control of a <<mailbox-address,mailbox address>> in accordance with <<validation-of-mailbox-authorization-or-control>> MUST be obtained no more than 30 days prior to issuing the <<certificate,certificate>>.
+
+. *Validation of control of a decentralized identifier*: Completed validation in accordance with <<validation-of-control-of-a-decentralized-identifier>> MUST NOT be reused.
 
 . *Authentication of organization identity*: Completed validation of organization identity in accordance with <<authentication-of-organization-identity>>, MUST be obtained no more than 825 days prior to issuing the <<certificate,certificate>>.
 +

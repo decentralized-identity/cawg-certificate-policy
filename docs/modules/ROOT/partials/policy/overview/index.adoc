@@ -17,7 +17,7 @@ This <<certificate-policy,certificate policy>> considers the Baseline Requiremen
 Is the above paragraph still true and relevant?
 ====
 
-These requirements describe four <<certificate,certificate>> profiles differentiated by the type of <<subject,subject>> that apply to CAWG claim-signing certificates, grouped into two <<level-of-assurance,levels of assurance>>:
+These requirements describe five <<certificate,certificate>> profiles differentiated by the type of <<subject,subject>> that apply to CAWG claim-signing certificates, grouped into two <<level-of-assurance,levels of assurance>>:
 
 [options="header",cols="2,1,5"]
 |===
@@ -29,6 +29,11 @@ These requirements describe four <<certificate,certificate>> profiles differenti
 | LOA1
 | Includes only a <<mailbox-address,mailbox address>> (and, optionally, a `subject:serialNumber`).
 The <<certification-authority,CA>> has verified that the <<applicant,applicant>> controls the mailbox, and nothing else about their identity.
+
+| <<did-validated,DID-validated>>
+| LOA1
+| Includes only a <<decentralized-identifier,decentralized identifier (DID)>> (and, optionally, a `subject:serialNumber`).
+The <<certification-authority,CA>> has verified that the <<decentralized-identifier,DID>> lists the certified key and that the <<applicant,applicant>> holds that key, and nothing else about their identity.
 
 | organization-validated
 | LOA2
@@ -44,7 +49,7 @@ Registration for <<sponsor-validated,sponsor-validated>> <<certificate,certifica
 | Includes only <<individual,individual>> (<<natural-person,natural person>>) attributes in the <<subject,subject>>.
 |===
 
-At LOA1, a <<relying-party,relying party>> learns only that the <<signer,signer>> controlled the <<mailbox-address,mailbox address>> when the <<certificate,certificate>> was issued.
+At LOA1, a <<relying-party,relying party>> learns only that the <<signer,signer>> controlled the <<mailbox-address,mailbox address>> or <<decentralized-identifier,DID>> in the <<certificate,certificate>> when it was issued.
 At LOA2, the <<certification-authority,CA>> has verified the identity of the organization and/or <<individual,individual>> named in the <<certificate,certificate>> as described in <<initial-identity-validation>>.
 A <<relying-party,relying party>> SHOULD NOT present an LOA1 <<certificate,certificate>> as evidence of a verified personal or organizational identity.
 A <<relying-party,relying party>> SHOULD NOT present a <<certificate,certificate>>’s <<level-of-assurance,level of assurance>>, by itself, as evidence of the <<subject,subject>>’s competence, independence, or the correctness of any particular <<assertion,assertion>>.
