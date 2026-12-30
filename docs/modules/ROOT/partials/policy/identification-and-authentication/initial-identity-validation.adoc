@@ -309,6 +309,20 @@ If an <<mobile-driver-license,mDL>> is used to provide evidence, the <<certifica
 * Validate the document <<signer,signer>> <<certificate,certificate>> chain against the issuing jurisdiction’s published trust infrastructure; and
 * Verify that the <<mobile-driver-license,mDL>> is current and has not been revoked or expired.
 
+The <<certification-authority,CA>> or <<registration-authority,RA>> MUST also verify that the <<applicant,applicant>> is the person described by the <<mobile-driver-license,mDL>>.
+Possession of the device, or the ability to unlock it, MUST NOT be sufficient by itself.
+
+To do so, the <<certification-authority,CA>> or <<registration-authority,RA>> MUST request the portrait from the <<mobile-driver-license,mDL>> and compare it with the <<applicant,applicant>>’s physical appearance as part of the same identity validation process.
+The <<certification-authority,CA>> or <<registration-authority,RA>> MAY do this in person or remotely.
+A remote process MUST capture the <<applicant,applicant>>’s appearance in real time in front of a camera, and MUST include measures to detect photographs, recordings, masks, and synthetic or injected images.
+
+The comparison MAY be automated.
+If an automated comparison yields an uncertain result, a <<certification-authority,CA>> or <<registration-authority,RA>> registration agent MUST make a visual comparison.
+The <<certification-authority,CA>> or <<registration-authority,RA>> MUST offer the <<applicant,applicant>> a comparison by a registration agent as an alternative to automated facial comparison.
+
+The <<certification-authority,CA>> or <<registration-authority,RA>> MUST record the method, time, and outcome of the comparison.
+It need not retain the portrait or the captured images for this purpose.
+
 The <<mobile-driver-license,mDL>> authentication MUST be performed in real-time as part of the identity validation process, and MUST NOT rely on previously captured <<mobile-driver-license,mDL>> data.
 
 [[non-verified-subscriber-information]]
