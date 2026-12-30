@@ -627,7 +627,37 @@ For Legacy and Multipurpose Generation profiles, then the <<certification-author
 We likely don't need to carry forward the legacy generation from S/MIME.
 ====
 +
+In an `Organization-validated`, `Sponsor-validated`, or `Individual-validated` <<certificate,certificate>>, the <<certification-authority,CA>> MAY include `GeneralName` entries of type `uniformResourceIdentifier` that contain a <<decentralized-identifier,DID>>, as specified in <<decentralized-identifiers-in-subscriber-certificates>>.
++
 The <<certification-authority,CA>> MUST NOT include `GeneralName` entries that do not conform to the requirements of this section.
+
+[[decentralized-identifiers-in-subscriber-certificates]]
+====== Decentralized identifiers in subscriber certificates
+
+An `Organization-validated`, `Sponsor-validated`, or `Individual-validated` <<certificate,certificate>> MAY contain one or more <<decentralized-identifier,DIDs>> in the `subjectAltName` extension, in addition to the verified identity of the <<subject,subject>>, so that a <<relying-party,relying party>> can connect the <<certificate,certificate>> to a <<decentralized-identifier,DID>> without having to resolve it.
+This section does not permit a <<decentralized-identifier,DID>> in any other type of <<certificate,certificate>>.
+
+The <<certification-authority,CA>> MUST NOT include a <<decentralized-identifier,DID>> unless the <<subscriber,subscriber>> has explicitly requested it.
+Before including it, the <<certification-authority,CA>> MUST inform the <<subscriber,subscriber>> that the <<decentralized-identifier,DID>> will be published in every <<asset,asset>> signed with the <<certificate,certificate>>, and can link those <<asset,assets>> to other uses of the same <<decentralized-identifier,DID>>.
+
+Each <<decentralized-identifier,DID>> MUST be encoded as a `GeneralName` of type `uniformResourceIdentifier` that contains only the <<decentralized-identifier,DID>>, without a path, query, or fragment.
+
+Before issuing the <<certificate,certificate>>, the <<certification-authority,CA>> MUST:
+
+. resolve the <<decentralized-identifier,DID>> in accordance with the specification of its DID method;
+. verify that the resulting DID document lists the <<public-key,public key>> to be certified as a verification method for the `assertionMethod` verification relationship; and
+. verify that the <<applicant,applicant>> controls the corresponding <<private-key,private key>>.
+
+The <<certification-authority,CA>> MUST perform these checks for each <<certificate-request,certificate request>>, and MUST NOT reuse the result of an earlier check.
+The <<certification-authority,CA>> MUST NOT include the <<decentralized-identifier,DID>> if any of these checks fails or can’t be completed.
+
+The <<certification-authority,CA>> MUST list the DID methods it accepts in its <<certification-practice-statement,CPS>>.
+
+A <<decentralized-identifier,DID>> in a <<certificate,certificate>> shows only that the <<decentralized-identifier,DID>> listed the certified key when the <<certificate,certificate>> was issued.
+It is not evidence of the identity of the <<subject,subject>>, or of the subject’s right to use any <<domain-name,domain name>> or other name that appears in the <<decentralized-identifier,DID>>.
+A <<relying-party,relying party>> SHOULD NOT present it as such.
+
+If the <<certification-authority,CA>> is made aware that the DID document no longer lists the certified key, or that the <<decentralized-identifier,DID>> has been deactivated, the <<certification-authority,CA>> MUST treat the information in the <<certificate,certificate>> as inaccurate for the purposes of <<reasons-for-revoking-a-subscriber-certificate>>.
 
 [[subscriber-subject-distinguished-name-fields]]
 ====== Subject distinguished name fields

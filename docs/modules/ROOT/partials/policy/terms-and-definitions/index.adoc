@@ -322,6 +322,13 @@ A <<certificate,certificate>> that is used to establish a trust relationship bet
 A pseudo-random number generator intended for use in a cryptographic system.
 --
 
+[[decentralized-identifier]]Decentralized identifier (or DID)::
++
+--
+A globally unique identifier that resolves to a DID document, which lists the cryptographic keys that can act for the identifier.
+Refer to the W3C https://www.w3.org/TR/did-1.0/#dfn-decentralized-identifiers[definition of “decentralized identifier.”]
+--
+
 [[delegated-third-party]]Delegated third party::
 +
 --
